@@ -1,6 +1,6 @@
 # Khairul Shafiq
 
-> Khairul Shafiq is an IT professional in Shah Alam, Malaysia, who enjoys exploring and building with IT and AI. His interests include infrastructure, backup and recovery, Microsoft 365 (including work as a Global Admin with Intune, endpoints, and Entra ID), understanding solution architecture, building websites and small AI tools, and local or private AI experiments. He has more than ten years in IT. He built TanAir, an AI SaaS for Malaysian SMEs, and writes a blog on running AI locally. He is open to discussing projects on LinkedIn.
+> Khairul Shafiq is an IT professional in Shah Alam, Malaysia, who enjoys exploring and building with IT and AI. His interests include infrastructure, backup and recovery, Microsoft 365, Intune, endpoints, and Entra ID, understanding solution architecture, building websites and small AI tools, and local or private AI experiments. He has more than ten years in IT. He built TanAir, an AI SaaS for Malaysian SMEs, and writes a blog on running AI locally. He is open to discussing projects on LinkedIn.
 
 Also known as Mohammad Khairul Shafiq.
 
