@@ -636,6 +636,7 @@ a:visited {
 .expert-card,
 .project-card,
 .writing-card,
+.role-card,
 .soon {
   background: rgba(12, 16, 51, 0.78);
   border: 1px solid var(--border-subtle);
@@ -802,6 +803,46 @@ a:visited {
   border-left: 3px solid var(--accent-bright);
 }
 
+.role-list,
+.cred-stack {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+}
+
+.role-list {
+  list-style: none;
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.role-org {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.role-note,
+.role-card p:not(.kicker):not(.role-org) {
+  color: var(--text-secondary);
+}
+
+.role-card ul,
+.plain-list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--text-secondary);
+}
+
+.role-card li + li,
+.plain-list li + li {
+  margin-top: 0.45rem;
+}
+
 .soon {
   display: grid;
   gap: 0.95rem;
@@ -944,6 +985,7 @@ a:visited {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card,
   .writing-card,
+  .role-card,
   .button,
   .header-linkedin,
   .contact-primary,
@@ -954,6 +996,7 @@ a:visited {
 
   .project-card:hover,
   .writing-card:hover,
+  .role-card:hover,
   .expert-card:hover {
     transform: translateY(-3px);
     border-color: rgba(59, 130, 246, 0.45);
@@ -999,7 +1042,7 @@ a:visited {
   }
 
   .section-grid {
-    grid-template-columns: 9.5rem minmax(0, 1fr);
+    grid-template-columns: 13rem minmax(0, 1fr);
     column-gap: 1.75rem;
     align-items: start;
   }
@@ -1044,6 +1087,7 @@ a:visited {
   .header-linkedin,
   .project-card,
   .expert-card,
+  .role-card,
   .writing-card,
   .soon,
   .hero-panel,
@@ -1063,6 +1107,7 @@ a:visited {
   body,
   .hero-panel,
   .project-card,
+  .role-card,
   .contact-primary {
     background: #fff;
     color: #000;

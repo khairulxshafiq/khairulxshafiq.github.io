@@ -1,6 +1,6 @@
 # Khairul Shafiq
 
-Static profile for Khairul Shafiq, an IT professional exploring and building with IT and AI.
+Static profile for Mohammad Khairul Shafiq, Microsoft 365 & Infrastructure Solutions Engineer, based in Shah Alam, Selangor, Malaysia.
 
 Published with GitHub Pages from the root of `main`:
 

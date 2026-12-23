@@ -1,26 +1,45 @@
 # Khairul Shafiq
 
-> Khairul Shafiq is an IT professional in Shah Alam, Malaysia, who enjoys exploring and building with IT and AI. His interests include infrastructure, backup and recovery, Microsoft 365, Intune, endpoints, and Entra ID, understanding solution architecture, building websites and small AI tools, and local or private AI experiments. He has more than ten years in IT. He built TanAir, an AI SaaS for Malaysian SMEs, and writes a blog on running AI locally. He is open to discussing projects on LinkedIn.
+> Mohammad Khairul Shafiq is a Microsoft 365 and infrastructure solutions engineer in Shah Alam, Selangor, Malaysia, with more than 10 years of enterprise IT experience. His work covers Microsoft 365 administration, identity and security, infrastructure operations, technology governance, and technology solutioning in enterprise IT, managed services, and a regulated banking environment. Full employment history is on LinkedIn. He is open to professional conversations on LinkedIn.
 
-Also known as Mohammad Khairul Shafiq.
+Also known as Mohammad Khairul Shafiq Bin Mohd Nizam.
 
 ## Canonical profile
 
 - [Profile](https://khairulxshafiq.github.io/): Profile of Khairul Shafiq
-- [LinkedIn](https://www.linkedin.com/in/khairulshafiq): Where to reach him and talk about a project or an idea
-- [GitHub](https://github.com/khairulxshafiq): Websites, small tools, and other experiments he explores in public
-- [TanAir](https://tanair.my): An AI SaaS for Malaysian SMEs that he built and is still exploring. Tagline: "One Chat, Many Brains, Any Channel".
-- [Blog](https://tanair-ai.blogspot.com): A blog on running AI locally
+- [LinkedIn](https://www.linkedin.com/in/khairulshafiq): Where to reach him, and his full employment history
+- [GitHub](https://github.com/khairulxshafiq): Public repositories
+- [Discord](https://discord.gg/cBamsbNpF5): KayShafiq Base community
+- [Blog](https://kayshafiq.blogspot.com/): Personal writing on AI and IT
 
-## Exploring and building
+## Experience
 
-- Infrastructure, backup, and recovery
-- Microsoft 365, Intune and endpoint management, Entra ID
-- Websites and small AI tools
-- Local and private AI experiments, including retrieval-augmented generation and agents
-- Learning solution architecture by building with it
-- Location: Shah Alam, Malaysia
+Employer names are omitted on this site. Dates and role titles below describe the path; LinkedIn has the full employment history.
 
-## Talking about a project
+- Executive, Technology Solutioning | Regulated banking environment, intra-group secondment, Jul 2026 – Present
+- Executive, IT Infrastructure Management | Regulated banking environment (M365 Global Administrator & SME), Feb 2022 – Jun 2026
+- Senior IT Engineer | Managed services, Feb 2021 – Feb 2022
+- IT Field Engineer | Field engineering, Dec 2019 – Jan 2021
+- IT Support Technical Executive | Enterprise IT support, Mar 2016 – Nov 2019
 
-He is open to discussing ideas and projects. Reach him on LinkedIn.
+## Expertise
+
+- Microsoft 365 and modern workplace: Exchange Online and Hybrid, Teams, SharePoint Online, OneDrive, Intune, Company Portal
+- Identity, security, and compliance: Entra ID, Active Directory, Conditional Access, MFA, privileged access, Microsoft Purview, DLP, information protection
+- Infrastructure and endpoint management: Windows Server, VMware vSphere, Veeam, SCCM, Ivanti, patch management, backup and disaster recovery
+- Technology governance and enterprise AI: BNM RMiT, technology risk, audit readiness, vendor evaluation, solution documentation, Microsoft Copilot, Copilot Studio, Power Platform DLP
+
+## Education, certifications, and training
+
+- Diploma in Computer Science, Universiti Tenaga Nasional (UNITEN), Bangi, CGPA 3.13 / 4.00, 2016
+- Leadership: Orientation Facilitator (May & Oct 2014 Intakes); EXCO, Kelab Wawasan UNITEN
+- Certifications: Microsoft Certified: Azure Fundamentals (AZ-900); VMware Certified Professional – Data Center Virtualization 2024 (VCP-DCV 2024); ITIL 4 Foundation
+- Selected professional training: MS-102, AZ-104, Technical Essentials on AWS, Microsoft 365 Administrator Essentials, Administer Windows Server, Design and Manage Analytics Solutions using Power BI, VMware vSphere 8: Install, Configure, Manage, Fortinet Advanced Endpoint Protection & Secure SD-WAN, Zscaler Admin Training
+
+## Location
+
+Shah Alam, Selangor, Malaysia
+
+## Contact
+
+Reach him on LinkedIn. Community: Discord KayShafiq Base.
