@@ -9,7 +9,7 @@ Also known as Mohammad Khairul Shafiq Bin Mohd Nizam.
 - [Profile](https://khairulxshafiq.github.io/): Profile of Khairul Shafiq
 - [LinkedIn](https://www.linkedin.com/in/khairulshafiq): Where to reach him, and his full employment history
 - [GitHub](https://github.com/khairulxshafiq): Public repositories
-- [Discord](https://discord.gg/cBamsbNpF5): KayShafiq Base community
+- [Discord](https://khairulxshafiq.github.io/discord/): KayShafiq Base community invite page, which redirects to https://discord.gg/cBamsbNpF5
 - [Blog](https://kayshafiq.blogspot.com/): Personal writing on AI and IT
 
 ## Experience
