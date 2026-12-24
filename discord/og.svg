@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="KayShafiq Base, Practical AI and IT Community">
+  <defs>
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="0.55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0" r="0.7">
+      <stop offset="0" stop-color="#155dfc" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#155dfc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("../assets/fonts/jetbrains-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    .name { font-family: Inter, sans-serif; font-weight: 800; font-size: 78px; letter-spacing: -2.2px; fill: #f2f4ff; }
+    .role { font-family: Inter, sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.5px; fill: url(#name); }
+    .sub { font-family: Inter, sans-serif; font-weight: 500; font-size: 24px; fill: #b7bddf; }
+    .foot { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 16px; letter-spacing: 1px; fill: #94a3b8; }
+    .url { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 16px; fill: #93c5fd; }
+    .place { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 16px; letter-spacing: 2.2px; fill: #94a3b8; }
+    .ks { font-family: Inter, sans-serif; font-weight: 800; font-size: 26px; fill: #ffffff; }
+  </style>
+  <rect width="1200" height="630" fill="#060821"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="68" y="56" width="72" height="72" rx="16" fill="#155dfc"/>
+  <text class="ks" x="104" y="102" text-anchor="middle">KS</text>
+  <text class="place" x="1132" y="100" text-anchor="end">DISCORD COMMUNITY</text>
+  <text class="name" x="68" y="280">KayShafiq Base</text>
+  <rect x="68" y="314" width="72" height="4" fill="#3b82f6"/>
+  <text class="role" x="68" y="378">Practical AI &amp; IT Community</text>
+  <text class="sub" x="68" y="430">Hands-on workflows, templates, and practical IT discussions.</text>
+  <rect x="68" y="520" width="1064" height="1" fill="#ffffff1a"/>
+  <text class="foot" x="68" y="566">PRACTICAL AI &amp; IT COMMUNITY   ·   EN / BM</text>
+  <text class="url" x="1132" y="566" text-anchor="end">khairulxshafiq.github.io/discord</text>
+</svg>

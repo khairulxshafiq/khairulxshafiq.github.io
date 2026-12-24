@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Khairul Shafiq, exploring IT and AI">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Khairul Shafiq, Microsoft 365 and Infrastructure Solutions Engineer">
   <defs>
     <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#60a5fa"/>
@@ -24,7 +24,7 @@
       font-display: swap;
     }
     .name { font-family: Inter, sans-serif; font-weight: 800; font-size: 84px; letter-spacing: -2.4px; fill: #f2f4ff; }
-    .role { font-family: Inter, sans-serif; font-weight: 700; font-size: 36px; letter-spacing: -0.6px; fill: url(#name); }
+    .role { font-family: Inter, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.6px; fill: url(#name); }
     .sub { font-family: Inter, sans-serif; font-weight: 500; font-size: 24px; fill: #b7bddf; }
     .foot { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 16px; letter-spacing: 1px; fill: #94a3b8; }
     .url { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 16px; fill: #93c5fd; }
@@ -38,9 +38,9 @@
   <text class="place" x="1132" y="100" text-anchor="end">SHAH ALAM, MALAYSIA</text>
   <text class="name" x="68" y="280">Khairul Shafiq</text>
   <rect x="68" y="314" width="72" height="4" fill="#3b82f6"/>
-  <text class="role" x="68" y="378">Exploring IT and AI</text>
-  <text class="sub" x="68" y="430">Infrastructure, backup, architecture, websites and more.</text>
+  <text class="role" x="68" y="378">Microsoft 365 &amp; Infrastructure Solutions Engineer</text>
+  <text class="sub" x="68" y="430">10+ years in enterprise IT · Identity, infrastructure, and governance.</text>
   <rect x="68" y="520" width="1064" height="1" fill="#ffffff1a"/>
-  <text class="foot" x="68" y="566">MICROSOFT 365   ·   BACKUP   ·   WEBSITES   ·   LOCAL AI</text>
+  <text class="foot" x="68" y="566">MICROSOFT 365   ·   IDENTITY   ·   INFRASTRUCTURE   ·   GOVERNANCE</text>
   <text class="url" x="1132" y="566" text-anchor="end">khairulxshafiq.github.io</text>
 </svg>
