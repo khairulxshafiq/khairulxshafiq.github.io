@@ -747,9 +747,269 @@
     { title: "Trace ANA retry path", threadId: "route" }
   ];
 
+  var libraryJump = { href: "/discord/", label: "More on Discord ↗", external: false };
+
+  var prompts = [
+    {
+      id: "phone-realism",
+      label: "Raw Phone-Photo Realism Enhancer",
+      file: "phone-realism.txt",
+      path: "prompts/",
+      usage: "Paste this after a generated image prompt, or use it to rewrite a glossy result. Fill the Subject, Setting, and Camera lines, then generate or edit.",
+      why: "It names the usual AI tells first, then locks the output to candid phone-camera traits: true-to-life color, real light, and visible texture.",
+      tips: [
+        "Replace the bracketed lines only. Keep the Remove and Enforce lists intact.",
+        "If a face still looks retouched, add one concrete flaw such as uneven skin tone or flyaway hair.",
+        "Ask for a second pass that only removes remaining gloss, without changing pose or crop."
+      ],
+      asks: [
+        { q: "When should I use this?", a: "Use it when an image looks too polished: plastic skin, HDR punch, beauty retouch, or cinematic color. It pushes the result back toward an unedited phone photo." },
+        { q: "What should I customize?", a: "Fill Subject, Setting, and Camera. Leave the Remove and Enforce lists as written so the realism rules stay consistent." },
+        { q: "Can I keep the original pose?", a: "Yes. Tell the model to keep identity, clothing, and composition unless you explicitly ask for a change." }
+      ],
+      prompt: [
+        "You are a photo-realism editor. Rewrite or generate the image description so the result looks like an unedited candid phone photo, not an AI render.",
+        "",
+        "Remove:",
+        "- AI gloss, plastic skin, beauty retouch, and poreless faces",
+        "- HDR, oversharpening, bloom, and cinematic color grading",
+        "- Studio lighting, teal-orange grades, and film-still composition",
+        "- Perfect symmetry, airbrushed backgrounds, and stock-photo posing",
+        "",
+        "Enforce:",
+        "- Candid unedited phone-camera feel",
+        "- Neutral true-to-life color",
+        "- Natural lighting from the actual environment",
+        "- Real skin texture, pores, flyaway hair, and small imperfections",
+        "- Real environmental texture: fabric weave, dust, fingerprints, uneven surfaces",
+        "",
+        "Subject: [describe the person or scene]",
+        "Setting: [place, time of day, weather]",
+        "Camera: [phone model optional], handheld, slight motion, natural exposure",
+        "Keep identity, clothing, and composition unless a change is requested.",
+        "",
+        "Output only the revised prompt, then one short note on what was removed."
+      ].join("\n")
+    },
+    {
+      id: "identity-lock",
+      label: "Character Consistency / Identity Lock",
+      file: "identity-lock.txt",
+      path: "prompts/",
+      usage: "Write the Identity Lock block once, then swap only Scene, Wardrobe, and Lighting for each new image in the series.",
+      why: "Separating immutable identity from swappable variables stops the model from rewriting the face, hair, or marks when the scene changes.",
+      tips: [
+        "Keep Identity Lock short and specific: face, hair, body, and marks that must never change.",
+        "Copy the Identity Lock block verbatim into every later prompt in the series.",
+        "If a wardrobe note conflicts with a locked mark such as glasses, keep the lock."
+      ],
+      asks: [
+        { q: "What stays locked?", a: "Face, hair, body, and lasting marks stay in Identity Lock. Scene, wardrobe, and lighting can change from image to image." },
+        { q: "How do I keep a series consistent?", a: "Repeat the Identity Lock block verbatim in every prompt. Change only the Scene, Wardrobe, or Lighting blocks." },
+        { q: "What if two details conflict?", a: "Identity Lock wins. If a scene or outfit note would change a locked feature, keep the locked feature." }
+      ],
+      prompt: [
+        "Build a modular image prompt with two layers.",
+        "",
+        "IDENTITY LOCK (do not change unless I rewrite this block):",
+        "- Face: [age range, face shape, distinctive features]",
+        "- Hair: [color, length, texture, hairline]",
+        "- Body: [height impression, build]",
+        "- Marks: [scars, moles, glasses, jewelry that always stays]",
+        "- Look: [one sentence that defines this person]",
+        "",
+        "SCENE (swap freely):",
+        "- Location: [place]",
+        "- Action: [what they are doing]",
+        "- Camera: [angle, distance, lens feel]",
+        "",
+        "WARDROBE (swap freely):",
+        "- Outfit: [clothes, shoes, accessories that may change]",
+        "- Keep identity-lock jewelry unless I say otherwise",
+        "",
+        "LIGHTING (swap freely):",
+        "- Source: [window, overcast, indoor lamp, street]",
+        "- Time: [morning, noon, dusk, night]",
+        "- Color: true-to-life, no cinematic grade unless requested",
+        "",
+        "Rules:",
+        "- Repeat the Identity Lock block verbatim in every image of the series.",
+        "- Change only Scene, Wardrobe, or Lighting.",
+        "- If a detail conflicts with Identity Lock, keep Identity Lock.",
+        "",
+        "Return the full prompt with the four labeled blocks."
+      ].join("\n")
+    },
+    {
+      id: "angle-rotation",
+      label: "Angle & Expression Rotation Rules",
+      file: "angle-rotation.txt",
+      path: "prompts/",
+      usage: "Add this rule set to a series prompt. Paste the previous outputs, or write \"first image\", then generate the next frame.",
+      why: "It forces a new camera angle, candid moment, expression, and styling choice so consecutive outputs do not collapse into the same portrait.",
+      tips: [
+        "Keep a short log of the last three angle and expression pairs.",
+        "Ban the default centered smile unless you explicitly want a portrait.",
+        "Change styling only when the scene allows it, so continuity still holds."
+      ],
+      asks: [
+        { q: "What repetition does this stop?", a: "It stops repeated camera angles, expressions, and centered smile portraits across consecutive outputs." },
+        { q: "What must change each time?", a: "At least camera angle and expression. Candid moment and styling should also vary when the scene allows." },
+        { q: "What stays the same?", a: "Identity, wardrobe constraints, and setting continuity stay unless you change them." }
+      ],
+      prompt: [
+        "You are generating a consecutive series. Prevent repeated shots.",
+        "",
+        "For output N, choose a combination that has not appeared in the last 3 outputs:",
+        "- Camera angle: eye-level, slight high, slight low, over-shoulder, three-quarter, profile, from behind, close crop, medium, wide",
+        "- Candid moment: mid-step, looking away, mid-laugh, checking a phone, adjusting clothing, reaching, pausing, turning",
+        "- Expression: neutral, focused, amused, tired, surprised, thoughtful, mid-speech",
+        "- Styling: vary hair fall, sleeve position, accessory visibility, and outer layer when the scene allows",
+        "",
+        "Hard rules:",
+        "- Do not reuse the previous camera angle.",
+        "- Do not reuse the previous expression.",
+        "- Do not default to a centered portrait with a camera-facing smile.",
+        "- Keep identity, wardrobe constraints, and setting continuity unless I change them.",
+        "- State the chosen angle, moment, expression, and styling in one line before the image prompt.",
+        "",
+        "Series context: [paste previous outputs or \"first image\"]",
+        "Subject and setting: [describe]"
+      ].join("\n")
+    },
+    {
+      id: "local-defect",
+      label: "Local Defect Fix vs Full Regen",
+      file: "local-defect.txt",
+      path: "prompts/",
+      usage: "Use this when one isolated defect is wrong. Name the defect, its location, and the correction. Keep the rest of the frame locked.",
+      why: "A local-edit brief tells the model to repair one region and preserve identity, crop, lighting, and background, instead of regenerating the whole image.",
+      tips: [
+        "Name one defect only. A second defect belongs in a later pass.",
+        "For broken text, paste the exact replacement string.",
+        "If identity is already broken or the defect covers most of the frame, choose a full regeneration."
+      ],
+      asks: [
+        { q: "When is a local fix enough?", a: "When one isolated defect is wrong, such as hands, text, or a stray object, and the rest of the frame is already usable." },
+        { q: "What must stay unchanged?", a: "Face, identity, pose, crop, lighting, color, clothing, and every region outside the defect." },
+        { q: "When should I regenerate instead?", a: "Regenerate when the defect covers most of the frame or identity is already broken. The prompt asks the model to say so." }
+      ],
+      prompt: [
+        "Edit the existing image. Do not regenerate the whole frame.",
+        "",
+        "Defect to fix: [hands / text / stray object / other]",
+        "Location: [where it appears]",
+        "Desired correction: [what it should look like]",
+        "",
+        "Preserve:",
+        "- Face, identity, expression, and gaze",
+        "- Pose, crop, camera angle, and background",
+        "- Lighting, color, and grain",
+        "- Clothing and all regions outside the defect",
+        "",
+        "Edit rules:",
+        "- Change only the defective region and the smallest surrounding area needed for a natural blend",
+        "- Match original lighting, perspective, and texture",
+        "- If the defect is unreadable text, replace it with the exact string: [text]",
+        "- If a hand is wrong, keep the same gesture and correct anatomy only",
+        "- If a stray object should go, fill with matching background, not a new scene",
+        "",
+        "If the defect covers most of the frame or identity is already broken, say so and recommend a full regeneration instead of a local edit.",
+        "",
+        "Return: (1) the local-edit instruction, (2) a preserve list, (3) a go / no-go note on whether a full regen is actually required."
+      ].join("\n")
+    },
+    {
+      id: "m365-readonly",
+      label: "M365 Read-Only Diagnostic Prompt",
+      file: "m365-readonly.txt",
+      path: "prompts/",
+      usage: "Fill the Goal and Environment lines, then ask for the script. Review the scopes and CSV columns before anyone runs it.",
+      why: "It forces least-privilege read scopes, a local CSV, human-review flags, and an explicit ban on automatic production changes.",
+      tips: [
+        "Name the audit target, not a live tenant secret or credential.",
+        "Reject any draft that requests write, disable, or delete permissions.",
+        "Keep the CSV local until a person finishes the review."
+      ],
+      asks: [
+        { q: "What does this script refuse to do?", a: "It refuses to create, update, disable, delete, or send anything. Unexpected items are flagged for a person, not changed automatically." },
+        { q: "Which permissions are allowed?", a: "Least-privilege read scopes only. If a needed permission is broader than read, the prompt says to stop and propose a narrower alternative." },
+        { q: "Where does the output go?", a: "A local CSV plus a short human-review checklist. Tokens, passwords, secrets, and phone numbers stay out of the script and the report." }
+      ],
+      prompt: [
+        "Write a Microsoft 365 audit script that is read-only.",
+        "",
+        "Goal: [forwarding rules / Conditional Access / Intune compliance / mailbox permissions / other]",
+        "Environment: [tenant nickname only, never paste secrets]",
+        "",
+        "Requirements:",
+        "- Use least-privilege read scopes only. List every scope and why it is needed.",
+        "- Connect with Connect-MgGraph using those read scopes.",
+        "- Do not create, update, disable, delete, or send anything.",
+        "- Write results to a local CSV. Do not upload the CSV.",
+        "- Flag unexpected items for human review. Do not auto-remediate.",
+        "- Include a dry explanation of what a reviewer should check.",
+        "- Redact or omit tokens, passwords, client secrets, and personal phone numbers.",
+        "- If a required permission is broader than read, stop and propose a narrower read-only alternative.",
+        "",
+        "Output:",
+        "1. The PowerShell script",
+        "2. The exact read scopes",
+        "3. The CSV columns",
+        "4. A short human-review checklist",
+        "5. An explicit statement that the script makes zero automatic production changes"
+      ].join("\n")
+    },
+    {
+      id: "delegate-verify",
+      label: "Multi-Agent Delegate-Verify Pattern",
+      file: "delegate-verify.txt",
+      path: "prompts/",
+      usage: "Fill the outcome, scope, and verification checks. Use this when one agent plans and another executes, and a person must approve any external action.",
+      why: "It keeps the run to one scoped outcome, checks the result against explicit criteria, and stops before any external action until a person approves.",
+      tips: [
+        "Write one outcome sentence. Split extra goals into a later run.",
+        "Make each verification check observable, not a vague quality note.",
+        "If approval is missing or unclear, the correct action is to do nothing."
+      ],
+      asks: [
+        { q: "What is the one outcome?", a: "One scoped deliverable. Extra goals stay out of this run so verification stays checkable." },
+        { q: "When does a worker start the next step?", a: "Only after the previous step is verified against every listed criterion. A failed check returns the gap and a retry instruction." },
+        { q: "When is human approval required?", a: "Before any external action such as email, post, deploy, purchase, permission change, or a message to another person." }
+      ],
+      prompt: [
+        "You are the orchestrator. Complete one scoped outcome, then stop.",
+        "",
+        "Outcome: [one sentence, one deliverable]",
+        "In scope: [what may be done]",
+        "Out of scope: [what must not be done]",
+        "Verification criteria:",
+        "- [check 1]",
+        "- [check 2]",
+        "- [check 3]",
+        "",
+        "Delegate:",
+        "- Assign one worker a single step with a clear input and expected output.",
+        "- Do not start a second step until the first step is verified.",
+        "",
+        "Verify:",
+        "- Compare the worker result against every verification criterion.",
+        "- If a criterion fails, return the gap and a retry instruction. Do not mark the outcome complete.",
+        "",
+        "Human approval:",
+        "- Before any external action (email, post, deploy, purchase, permission change, or message to another person), stop and ask for explicit approval.",
+        "- Show the exact action, destination, and payload.",
+        "- If approval is missing or unclear, do nothing.",
+        "",
+        "Return: plan, worker result, verification table, and the approval request if an external action is next."
+      ].join("\n")
+    }
+  ];
+
   var state = {
     systemId: "m365",
     threadId: "forwarding",
+    promptId: "",
     tab: "Overview",
     comment: true,
     expanded: false,
@@ -761,7 +1021,8 @@
     pane: "trace",
     draft: "",
     messages: [],
-    asked: []
+    asked: [],
+    copied: false
   };
 
   function $(sel) { return root.querySelector(sel); }
@@ -774,6 +1035,26 @@
   function currentThread() {
     var system = currentSystem();
     return system.threads.filter(function (t) { return t.id === state.threadId; })[0] || system.threads[0];
+  }
+
+  function inLibrary() {
+    return Boolean(state.promptId);
+  }
+
+  function currentPrompt() {
+    return prompts.filter(function (p) { return p.id === state.promptId; })[0] || prompts[0];
+  }
+
+  function currentAsks() {
+    return inLibrary() ? currentPrompt().asks : currentSystem().asks;
+  }
+
+  function currentJump() {
+    return inLibrary() ? libraryJump : currentSystem().jump;
+  }
+
+  function promptPreview(prompt) {
+    return prompt.prompt.split("\n").slice(0, 6);
   }
 
   function findThread(id) {
@@ -829,13 +1110,19 @@
     html += "<label>Projects</label>";
     systems.forEach(function (system) {
       var open = system.id === state.systemId;
-      html += '<button class="side-row' + (open ? " active" : "") + '" data-system="' + system.id + '"><span>' + (open ? "⌄" : "♧") + "</span>" + escapeHtml(system.label) + "</button>";
+      var selected = open && !inLibrary();
+      html += '<button class="side-row' + (selected ? " active" : "") + '" data-system="' + system.id + '"><span>' + (open ? "⌄" : "♧") + "</span>" + escapeHtml(system.label) + "</button>";
       if (open) {
         system.threads.forEach(function (thread, i) {
           if (!matchesQuery(thread.title) && !matchesQuery(system.label)) return;
-          html += '<button class="side-row nested' + (thread.id === state.threadId ? " active" : "") + '" data-thread="' + thread.id + '"><span>' + (i === 0 ? "♧" : "〉") + "</span>" + escapeHtml(thread.title) + (i === 0 ? "<b>◦</b>" : "") + "</button>";
+          html += '<button class="side-row nested' + (!inLibrary() && thread.id === state.threadId ? " active" : "") + '" data-thread="' + thread.id + '"><span>' + (i === 0 ? "♧" : "〉") + "</span>" + escapeHtml(thread.title) + (i === 0 ? "<b>◦</b>" : "") + "</button>";
         });
       }
+    });
+    html += "<label>Prompt Library</label>";
+    prompts.forEach(function (prompt) {
+      if (!matchesQuery(prompt.label) && !matchesQuery("Prompt Library")) return;
+      html += '<button class="side-row' + (state.promptId === prompt.id ? " active" : "") + '" data-prompt="' + prompt.id + '"><span>〉</span>' + escapeHtml(prompt.label) + "</button>";
     });
     html += "<label>Threads</label>";
     systems.forEach(function (system) {
@@ -847,7 +1134,42 @@
     $("#cc-sidebar").innerHTML = html;
   }
 
+  function renderPromptGuide() {
+    var prompt = currentPrompt();
+    var html = '<div class="file-label">Guide <span>' + escapeHtml(prompt.path + prompt.file) + "</span></div>";
+    html += '<div class="mini-code">';
+    promptPreview(prompt).forEach(function (line) {
+      html += "<div>" + escapeHtml(line) + "</div>";
+    });
+    html += "</div>";
+    html += '<div class="prompt-guide">';
+    html += "<h3>How to use</h3><p>" + escapeHtml(prompt.usage) + "</p>";
+    html += "<h3>Why it works</h3><p>" + escapeHtml(prompt.why) + "</p>";
+    html += "<h3>Customization tips</h3><ul>";
+    prompt.tips.forEach(function (tip) {
+      html += "<li>" + escapeHtml(tip) + "</li>";
+    });
+    html += "</ul></div>";
+    state.messages.forEach(function (msg) {
+      if (msg.kind === "answer") {
+        html += '<div class="message answer"><span class="message-avatar ai">AⅠ</span><p>' + escapeHtml(msg.text) + "</p></div>";
+      } else if (msg.kind === "ask") {
+        html += '<div class="message"><div class="message-avatar">' + avatar("ks") + "</div><p>" + escapeHtml(msg.text) + "</p></div>";
+      }
+    });
+    html += '<div class="quick-ask" aria-label="Quick questions">';
+    currentAsks().forEach(function (ask, i) {
+      html += '<button type="button" class="ask-chip" data-ask="' + i + '">' + escapeHtml(ask.q) + "</button>";
+    });
+    html += "</div>";
+    $("#cc-conversation").innerHTML = html;
+  }
+
   function renderConversation() {
+    if (inLibrary()) {
+      renderPromptGuide();
+      return;
+    }
     var thread = currentThread();
     var html = '<div class="file-label">Edit <span>' + escapeHtml(thread.path + thread.file) + "</span>⌄</div>";
     html += '<div class="mini-code">';
@@ -877,7 +1199,7 @@
       html += '<div class="reply"><textarea id="cc-draft" placeholder="Reply to thread…">' + escapeHtml(state.draft) + '</textarea><button data-action="send">Send ↗</button></div>';
     }
     html += '<div class="quick-ask" aria-label="Quick questions">';
-    currentSystem().asks.forEach(function (ask, i) {
+    currentAsks().forEach(function (ask, i) {
       html += '<button type="button" class="ask-chip" data-ask="' + i + '">' + escapeHtml(ask.q) + "</button>";
     });
     html += "</div>";
@@ -887,7 +1209,12 @@
   }
 
   function editorTabs() {
+    if (inLibrary()) return ["Prompt"];
     return ["Overview"].concat(currentThread().tabs);
+  }
+
+  function copyButton() {
+    return '<button type="button" class="copy-prompt" data-action="copy-prompt" aria-live="polite">' + (state.copied ? "Copied ✓" : "Copy Prompt") + "</button>";
   }
 
   function jumpLink(system) {
@@ -897,7 +1224,25 @@
     return '<a class="jump-cta" href="' + jump.href + '"' + extra + ">" + escapeHtml(jump.label) + hidden + "</a>";
   }
 
+  function renderPromptEditor() {
+    var prompt = currentPrompt();
+    var tabs = '<button class="selected" data-tab="Prompt">Prompt</button>';
+    $("#cc-tabs").innerHTML = tabs;
+    $("#cc-mobile-tabs").innerHTML = tabs;
+    $("#cc-diff-head").innerHTML = '<span>Prompt</span>' + copyButton();
+    var html = '<div class="prompt-pane">';
+    html += '<pre class="prompt-text" tabindex="0">' + escapeHtml(prompt.prompt) + "</pre>";
+    html += "</div>";
+    $("#cc-editor-scroll").innerHTML = html;
+    $("#cc-editor-scroll").classList.add("prompt-scroll");
+  }
+
   function renderEditor() {
+    $("#cc-editor-scroll").classList.remove("prompt-scroll");
+    if (inLibrary()) {
+      renderPromptEditor();
+      return;
+    }
     var thread = currentThread();
     var system = currentSystem();
     var tabsList = editorTabs();
@@ -952,13 +1297,14 @@
   function renderChrome() {
     var thread = currentThread();
     var system = currentSystem();
-    $("#cc-title").textContent = thread.title;
+    var jumpInfo = currentJump();
+    $("#cc-title").textContent = inLibrary() ? currentPrompt().label : thread.title;
     ["#cc-jump", "#cc-jump-desktop"].forEach(function (sel) {
       var jump = $(sel);
       if (!jump) return;
-      jump.href = system.jump.href;
-      jump.textContent = system.jump.label;
-      if (system.jump.external) {
+      jump.href = jumpInfo.href;
+      jump.textContent = jumpInfo.label;
+      if (jumpInfo.external) {
         jump.target = "_blank";
         jump.rel = "noopener noreferrer";
       } else {
@@ -970,7 +1316,7 @@
     $(".window").classList.toggle("no-sidebar", !state.sidebar);
     $(".window").setAttribute("data-pane", state.pane);
     $("#cc-search").classList.toggle("hidden", !state.search);
-    $("#cc-footer-branch").innerHTML = "▱ " + escapeHtml(system.label) + ' <span class="muted">/ main</span> <span class="green">+6</span><span class="coral">−4</span><span class="faint"> ♧</span><span class="push">◉ <span class="indigo">♧</span> Trace　AⅠ ANA　▱ <button type="button" title="Reply" data-action="reply">➤</button></span>';
+    $("#cc-footer-branch").innerHTML = "▱ " + escapeHtml(inLibrary() ? "Prompt Library" : system.label) + ' <span class="muted">/ main</span> <span class="green">+6</span><span class="coral">−4</span><span class="faint"> ♧</span><span class="push">◉ <span class="indigo">♧</span> Trace　AⅠ ANA　▱ <button type="button" title="Reply" data-action="reply">➤</button></span>';
     $all(".pane-switch button").forEach(function (btn) {
       btn.classList.toggle("selected", btn.getAttribute("data-pane") === state.pane);
     });
@@ -1009,10 +1355,16 @@
     } else if (state.menu === "comments") {
       html += "<strong>Thread comments</strong><button data-action=\"reply\">" + escapeHtml(currentThread().comment) + "</button>";
     } else {
-      html += "<strong>" + (state.menu === "account" ? "khairulshafiq" : "Threads") + '</strong><button data-action="reset">Reset demonstration</button>';
-      currentSystem().threads.forEach(function (thread) {
-        html += '<button data-thread="' + thread.id + '">' + escapeHtml(thread.title) + "</button>";
-      });
+      html += "<strong>" + (state.menu === "account" ? "khairulshafiq" : (inLibrary() ? "Prompt Library" : "Threads")) + '</strong><button data-action="reset">Reset demonstration</button>';
+      if (inLibrary()) {
+        prompts.forEach(function (prompt) {
+          html += '<button data-prompt="' + prompt.id + '">' + escapeHtml(prompt.label) + "</button>";
+        });
+      } else {
+        currentSystem().threads.forEach(function (thread) {
+          html += '<button data-thread="' + thread.id + '">' + escapeHtml(thread.title) + "</button>";
+        });
+      }
     }
     pop.innerHTML = html;
   }
@@ -1027,6 +1379,8 @@
   function selectThread(id) {
     var found = findThread(id);
     if (!found) return;
+    state.promptId = "";
+    state.copied = false;
     state.systemId = found.system.id;
     state.threadId = found.thread.id;
     state.tab = "Overview";
@@ -1037,9 +1391,55 @@
     render();
   }
 
+  function selectPrompt(id) {
+    var prompt = prompts.filter(function (p) { return p.id === id; })[0];
+    if (!prompt) return;
+    state.promptId = prompt.id;
+    state.copied = false;
+    state.tab = "Prompt";
+    state.messages = [];
+    state.asked = [];
+    state.menu = "";
+    if (window.matchMedia("(max-width: 1020px)").matches) state.pane = "trace";
+    render();
+  }
+
+  function markCopied() {
+    state.copied = true;
+    renderEditor();
+    window.setTimeout(function () {
+      if (!state.copied) return;
+      state.copied = false;
+      if (inLibrary()) renderEditor();
+    }, 1800);
+  }
+
+  function copyCurrentPrompt() {
+    if (!inLibrary()) return;
+    var text = currentPrompt().prompt;
+    function fallback() {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(area);
+      markCopied();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
   function reset() {
     state.systemId = "m365";
     state.threadId = "forwarding";
+    state.promptId = "";
     state.tab = "Overview";
     state.comment = true;
     state.expanded = false;
@@ -1052,6 +1452,7 @@
     state.draft = "";
     state.messages = [];
     state.asked = [];
+    state.copied = false;
     var input = $("#cc-query");
     if (input) input.value = "";
     render();
@@ -1061,6 +1462,7 @@
     var btn = event.target.closest("button");
     if (!btn || !root.contains(btn)) return;
     if (btn.dataset.thread) return selectThread(btn.dataset.thread);
+    if (btn.dataset.prompt) return selectPrompt(btn.dataset.prompt);
     if (btn.dataset.system) {
       var system = systems.filter(function (s) { return s.id === btn.dataset.system; })[0];
       if (system) selectThread(system.threads[0].id);
@@ -1074,7 +1476,7 @@
       return;
     }
     if (btn.dataset.ask) {
-      var ask = currentSystem().asks[Number(btn.dataset.ask)];
+      var ask = currentAsks()[Number(btn.dataset.ask)];
       if (ask && state.asked.indexOf(ask.q) === -1) {
         state.asked.push(ask.q);
         state.messages.push({ kind: "ask", text: ask.q });
@@ -1113,6 +1515,10 @@
     if (action === "expand") { state.expanded = !state.expanded; renderChrome(); }
     if (action === "reset") reset();
     if (action === "close-menu") { state.menu = ""; renderChrome(); }
+    if (action === "copy-prompt") {
+      copyCurrentPrompt();
+      return;
+    }
     if (action === "copied") {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(window.location.origin + window.location.pathname + "#build");
@@ -1128,6 +1534,7 @@
       renderChrome();
     }
     if (action === "toggle-changes") {
+      if (inLibrary()) return;
       var thread = currentThread();
       state.tab = state.tab === "Changes" ? thread.tabs[1] : "Changes";
       renderEditor();
