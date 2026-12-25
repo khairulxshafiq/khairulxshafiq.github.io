@@ -12,6 +12,22 @@
     {
       id: "m365",
       label: "M365 Automation",
+      jump: { href: "https://github.com/khairulxshafiq", label: "View GitHub ↗", external: true },
+      overview: {
+        summary: "Read-only Microsoft 365 review scripts that snapshot forwarding, Conditional Access, and Intune compliance before any change.",
+        stack: ["PowerShell", "Microsoft Graph", "Microsoft 365"],
+        status: "Active",
+        highlights: [
+          "Scripts stay read-only and write a local CSV for review.",
+          "Unexpected forwarding rules are flagged for a person, not disabled automatically.",
+          "No tenant secrets or live credentials are stored in this demo."
+        ]
+      },
+      asks: [
+        { q: "What problem does this solve?", a: "It gives a reviewable snapshot of mailbox forwarding, Conditional Access, and Intune compliance without changing production settings." },
+        { q: "Why this stack?", a: "PowerShell and Microsoft Graph already match day-to-day Microsoft 365 administration, and the output stays a local file a reviewer can check." },
+        { q: "Current status?", a: "Active working scripts. This page is a demonstration of the review flow, not a hosted product." }
+      ],
       threads: [
         {
           id: "forwarding",
@@ -245,6 +261,22 @@
     {
       id: "tanair",
       label: "TanAir AI Agents",
+      jump: { href: "https://tanair.my", label: "Explore TanAir ↗", external: true },
+      overview: {
+        summary: "An experimental AI and orchestration build. ANA drafts a plan, runs one step, and keeps a local trace of what happened.",
+        stack: ["TypeScript", "Agent orchestration", "Local traces"],
+        status: "Experimental AI build",
+        highlights: [
+          "A request is planned, then handed to a runner one step at a time.",
+          "Failed tool calls stay retryable and keep the original task id.",
+          "This is an experiment, not a commercially launched product."
+        ]
+      },
+      asks: [
+        { q: "What problem does this solve?", a: "It explores how an agent can take a request, draft a short plan, and leave a trace a person can review." },
+        { q: "Why this stack?", a: "TypeScript keeps the planner, runner, and memory handoff in one readable sketch while the orchestration ideas are still being tested." },
+        { q: "Current status?", a: "Experimental AI build. TanAir and ANA are orchestration experiments, not a launched commercial product." }
+      ],
       threads: [
         {
           id: "route",
@@ -401,6 +433,22 @@
     {
       id: "naykey",
       label: "by.Naykey",
+      jump: { href: "https://bynaykey.vercel.app", label: "Visit by.Naykey ↗", external: true },
+      overview: {
+        summary: "A storefront build with catalog tabs, booking copy, and a demo mode that works before live payment keys are configured.",
+        stack: ["TypeScript", "Next.js", "Storefront UI"],
+        status: "Active",
+        highlights: [
+          "Catalog tabs stay in one list: Beli, Servis, Deals, and Komuniti.",
+          "Booking copy stays plain and keeps account numbers out of the public page.",
+          "Demo mode can run with sample data while secrets stay out of git."
+        ]
+      },
+      asks: [
+        { q: "What problem does this solve?", a: "It gives by.Naykey a clear storefront for browsing, services, and booking without putting payment secrets on the public page." },
+        { q: "Why this stack?", a: "TypeScript and Next.js fit a small storefront with catalog tabs, booking copy, and a demo mode for review." },
+        { q: "Current status?", a: "Active storefront build. The public preview is available, and live payment keys stay outside this page." }
+      ],
       threads: [
         {
           id: "catalog",
@@ -542,6 +590,22 @@
     {
       id: "base",
       label: "KayShafiq Base",
+      jump: { href: "/discord/", label: "Join Discord ↗", external: false },
+      overview: {
+        summary: "A bilingual community for practical AI and IT notes, workflows, and questions in English and Bahasa Melayu.",
+        stack: ["Community", "Discord", "EN / BM"],
+        status: "Community",
+        highlights: [
+          "The welcome note stays short enough to read on a phone.",
+          "Threads show the task, the steps, and the point where a person still reviews the result.",
+          "The invite lives on the existing /discord page."
+        ]
+      },
+      asks: [
+        { q: "What problem does this solve?", a: "It gives builders a practical place to share AI and IT workflows in English and Bahasa Melayu." },
+        { q: "Why this stack?", a: "Discord is enough for a small bilingual community. The site only needs a clear invite path." },
+        { q: "Current status?", a: "Community. KayShafiq Base is open through the Discord invite on this site." }
+      ],
       threads: [
         {
           id: "welcome",
@@ -686,7 +750,7 @@
   var state = {
     systemId: "m365",
     threadId: "forwarding",
-    tab: "Changes",
+    tab: "Overview",
     comment: true,
     expanded: false,
     sidebar: true,
@@ -696,7 +760,8 @@
     following: -1,
     pane: "trace",
     draft: "",
-    messages: []
+    messages: [],
+    asked: []
   };
 
   function $(sel) { return root.querySelector(sel); }
@@ -799,25 +864,68 @@
     }
     html += "</div>";
     state.messages.forEach(function (msg) {
-      html += '<div class="new-message">' + avatar("ks") + escapeHtml(msg) + "</div>";
+      if (msg.kind === "answer") {
+        html += '<div class="message answer"><span class="message-avatar ai">AⅠ</span><p>' + escapeHtml(msg.text) + "</p></div>";
+      } else if (msg.kind === "ask") {
+        html += '<div class="message"><div class="message-avatar">' + avatar("ks") + "</div><p>" + escapeHtml(msg.text) + "</p></div>";
+      } else {
+        html += '<div class="new-message">' + avatar("ks") + escapeHtml(msg.text || msg) + "</div>";
+      }
     });
     html += avatar("ks");
     if (state.menu === "reply") {
       html += '<div class="reply"><textarea id="cc-draft" placeholder="Reply to thread…">' + escapeHtml(state.draft) + '</textarea><button data-action="send">Send ↗</button></div>';
     }
+    html += '<div class="quick-ask" aria-label="Quick questions">';
+    currentSystem().asks.forEach(function (ask, i) {
+      html += '<button type="button" class="ask-chip" data-ask="' + i + '">' + escapeHtml(ask.q) + "</button>";
+    });
+    html += "</div>";
     $("#cc-conversation").innerHTML = html;
     var draft = $("#cc-draft");
     if (draft) draft.focus();
   }
 
+  function editorTabs() {
+    return ["Overview"].concat(currentThread().tabs);
+  }
+
+  function jumpLink(system) {
+    var jump = system.jump;
+    var extra = jump.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    var hidden = jump.external ? '<span class="visually-hidden"> (opens in a new tab)</span>' : "";
+    return '<a class="jump-cta" href="' + jump.href + '"' + extra + ">" + escapeHtml(jump.label) + hidden + "</a>";
+  }
+
   function renderEditor() {
     var thread = currentThread();
-    if (thread.tabs.indexOf(state.tab) === -1) state.tab = thread.tabs[0];
-    var file = thread.files[state.tab] || thread.files[thread.tabs[0]];
-    var tabs = thread.tabs.map(function (tab) {
+    var system = currentSystem();
+    var tabsList = editorTabs();
+    if (tabsList.indexOf(state.tab) === -1) state.tab = "Overview";
+    var tabs = tabsList.map(function (tab) {
       return '<button class="' + (state.tab === tab ? "selected" : "") + '" data-tab="' + escapeHtml(tab) + '">' + escapeHtml(tab) + "</button>";
     }).join("");
     $("#cc-tabs").innerHTML = tabs;
+    $("#cc-mobile-tabs").innerHTML = tabs;
+    if (state.tab === "Overview") {
+      var overview = system.overview;
+      $("#cc-diff-head").innerHTML = "Overview";
+      var overviewHtml = '<div class="overview-card">';
+      overviewHtml += '<p class="overview-status">' + escapeHtml(overview.status) + "</p>";
+      overviewHtml += "<p>" + escapeHtml(overview.summary) + "</p>";
+      overviewHtml += '<div class="overview-pills">';
+      overview.stack.forEach(function (item) {
+        overviewHtml += "<span>" + escapeHtml(item) + "</span>";
+      });
+      overviewHtml += "</div><ul>";
+      overview.highlights.forEach(function (item) {
+        overviewHtml += "<li>" + escapeHtml(item) + "</li>";
+      });
+      overviewHtml += "</ul>" + jumpLink(system) + "</div>";
+      $("#cc-editor-scroll").innerHTML = overviewHtml;
+      return;
+    }
+    var file = thread.files[state.tab] || thread.files[thread.tabs[0]];
     var head = file.head;
     if (state.tab === "Changes") {
       head = file.head + ' <span class="green">' + file.plus + '</span> <span class="coral">' + file.minus + '</span> <button data-menu="revision">⌄</button>';
@@ -845,6 +953,19 @@
     var thread = currentThread();
     var system = currentSystem();
     $("#cc-title").textContent = thread.title;
+    ["#cc-jump", "#cc-jump-desktop"].forEach(function (sel) {
+      var jump = $(sel);
+      if (!jump) return;
+      jump.href = system.jump.href;
+      jump.textContent = system.jump.label;
+      if (system.jump.external) {
+        jump.target = "_blank";
+        jump.rel = "noopener noreferrer";
+      } else {
+        jump.removeAttribute("target");
+        jump.removeAttribute("rel");
+      }
+    });
     $(".window").classList.toggle("expanded", state.expanded);
     $(".window").classList.toggle("no-sidebar", !state.sidebar);
     $(".window").setAttribute("data-pane", state.pane);
@@ -882,7 +1003,7 @@
       var idx = Number(state.menu.slice(-1));
       html += avatar(people[idx].id) + "<p>" + escapeHtml(people[idx].name) + '</p><button data-action="unfollow">Stop following</button>';
     } else if (["files", "revision", "branches"].indexOf(state.menu) !== -1) {
-      currentThread().tabs.forEach(function (tab) {
+      editorTabs().forEach(function (tab) {
         html += '<button data-tab="' + escapeHtml(tab) + '">' + escapeHtml(tab) + "</button>";
       });
     } else if (state.menu === "comments") {
@@ -908,8 +1029,9 @@
     if (!found) return;
     state.systemId = found.system.id;
     state.threadId = found.thread.id;
-    state.tab = "Changes";
+    state.tab = "Overview";
     state.messages = [];
+    state.asked = [];
     state.menu = "";
     if (window.matchMedia("(max-width: 1020px)").matches) state.pane = "trace";
     render();
@@ -918,7 +1040,7 @@
   function reset() {
     state.systemId = "m365";
     state.threadId = "forwarding";
-    state.tab = "Changes";
+    state.tab = "Overview";
     state.comment = true;
     state.expanded = false;
     state.sidebar = true;
@@ -929,6 +1051,7 @@
     state.pane = "trace";
     state.draft = "";
     state.messages = [];
+    state.asked = [];
     var input = $("#cc-query");
     if (input) input.value = "";
     render();
@@ -946,7 +1069,20 @@
     if (btn.dataset.tab) {
       state.tab = btn.dataset.tab;
       state.menu = "";
+      if (window.matchMedia("(max-width: 1020px)").matches) state.pane = "code";
       render();
+      return;
+    }
+    if (btn.dataset.ask) {
+      var ask = currentSystem().asks[Number(btn.dataset.ask)];
+      if (ask && state.asked.indexOf(ask.q) === -1) {
+        state.asked.push(ask.q);
+        state.messages.push({ kind: "ask", text: ask.q });
+        state.messages.push({ kind: "answer", text: ask.a });
+      }
+      renderConversation();
+      var pane = root.querySelector(".conversation");
+      if (pane) pane.scrollTop = pane.scrollHeight;
       return;
     }
     if (btn.dataset.pane) {
@@ -968,7 +1104,7 @@
     if (action === "send") {
       var draft = $("#cc-draft");
       var text = draft ? draft.value.trim() : "";
-      if (text) state.messages.push(text);
+      if (text) state.messages.push({ kind: "user", text: text });
       state.draft = "";
       state.menu = "";
       renderConversation();

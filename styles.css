@@ -53,7 +53,7 @@
 html {
   background: var(--bg-primary);
   scroll-behavior: smooth;
-  scroll-padding-top: 6.75rem;
+  scroll-padding-top: 8.5rem;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -553,7 +553,7 @@ a:visited {
 }
 
 .section {
-  padding-block: clamp(2.4rem, 5vw, 4.2rem);
+  padding-block: clamp(1.8rem, 4vw, 3.2rem);
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -975,7 +975,7 @@ a:visited {
 
 @media (min-width: 960px) {
   html {
-    scroll-padding-top: 6.25rem;
+    scroll-padding-top: 7.5rem;
   }
 
   .site-header {
