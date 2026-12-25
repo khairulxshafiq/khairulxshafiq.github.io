@@ -949,6 +949,14 @@ a:visited {
   }
 }
 
+@media (max-width: 430px) {
+  .site-nav a {
+    padding: 0 0.22rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.03em;
+  }
+}
+
 @media (min-width: 800px) {
   .about-grid {
     grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.8fr);

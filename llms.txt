@@ -7,6 +7,7 @@ Also known as Mohammad Khairul Shafiq Bin Mohd Nizam.
 ## Canonical profile
 
 - [Profile](https://khairulxshafiq.github.io/): Profile of Khairul Shafiq
+- [How I Build](https://khairulxshafiq.github.io/#build): Interactive workspace of selected systems, including Microsoft 365 automation, TanAir AI agent experiments, by.Naykey, and KayShafiq Base
 - [LinkedIn](https://www.linkedin.com/in/khairulshafiq): Where to reach him, and his full employment history
 - [GitHub](https://github.com/khairulxshafiq): Public repositories
 - [Discord](https://khairulxshafiq.github.io/discord/): KayShafiq Base community invite page, which redirects to https://discord.gg/cBamsbNpF5

@@ -38,7 +38,10 @@
   <link rel="alternate" type="text/plain" href="llms.txt" title="Summary for language models">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lilex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/quattro.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="collaborative-coding.css">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
@@ -160,6 +163,7 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#build">Build</a></li>
           <li><a href="#writing">Writing</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="/discord/">Discord</a></li>
@@ -349,10 +353,90 @@
       </div>
     </section>
 
-    <section class="section reveal" id="writing" aria-labelledby="writing-heading">
+    <section class="section reveal" id="build" aria-labelledby="build-heading">
       <div class="wrap section-grid">
         <div class="section-head">
           <p class="sec-index">04</p>
+          <h2 id="build-heading">How I Build</h2>
+        </div>
+        <div class="section-body">
+          <p class="section-intro">Selected systems in a working workspace. Tech by profession. Builder by curiosity. Open a project on the left, follow the trace in the middle, and read the code on the right.</p>
+          <div class="collaborative-coding-root build-stage">
+            <section class="collaboration" aria-label="Selected systems workspace">
+              <div class="window" data-pane="trace">
+                <header class="titlebar">
+                  <div class="left-tools">
+                    <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <button type="button" title="Toggle sidebar" data-action="toggle-sidebar">◧</button>
+                    <button type="button" title="Search" data-action="toggle-search">⌕</button>
+                    <button type="button" class="history" title="Thread history" data-menu="history">◷</button>
+                  </div>
+                  <div class="thread-title">
+                    <span class="thread-title-text" id="cc-title">Trace mailbox forwarding rules</span>
+                    <div class="people">
+                      <button type="button" title="Khairul Shafiq" data-action="follow" data-person="0"><span class="avatar ks" aria-hidden="true">KS</span></button>
+                      <button type="button" title="ANA" data-action="follow" data-person="1"><span class="avatar an" aria-hidden="true">AN</span></button>
+                      <button type="button" title="KayShafiq Base" data-action="follow" data-person="2"><span class="avatar kb" aria-hidden="true">KB</span></button>
+                    </div>
+                    <button type="button" class="share" data-menu="share">♧ Share</button>
+                  </div>
+                  <div class="titlebar-right">
+                    <nav class="window-tabs" id="cc-tabs" aria-label="Open files"></nav>
+                    <div class="window-tools">
+                      <button type="button" title="Expand editor" data-action="expand">⤢</button>
+                      <button type="button" title="Open comments" data-menu="comments">▧</button>
+                      <button type="button" title="Branches" data-menu="branches">⑂</button>
+                      <button type="button" title="Reset demo" data-action="reset">↤</button>
+                      <button type="button" title="Toggle changes" data-action="toggle-changes">◧</button>
+                    </div>
+                  </div>
+                  <div class="pane-switch" role="tablist" aria-label="Workspace panes">
+                    <button type="button" role="tab" data-pane="projects">Projects</button>
+                    <button type="button" role="tab" class="selected" data-pane="trace">Trace</button>
+                    <button type="button" role="tab" data-pane="code">Code</button>
+                  </div>
+                </header>
+                <div class="searchbox hidden" id="cc-search">
+                  <span>⌕</span>
+                  <input id="cc-query" type="search" placeholder="Search threads…" autocomplete="off">
+                  <button type="button" data-action="close-search" aria-label="Close search">×</button>
+                </div>
+                <aside id="cc-sidebar" aria-label="Projects and threads"></aside>
+                <div class="conversation">
+                  <div class="conversation-content" id="cc-conversation"></div>
+                  <div class="scroll-marks" aria-hidden="true">━━<br>━━<br>━━<br><em>━━</em></div>
+                </div>
+                <div class="editor">
+                  <div class="diff-head" id="cc-diff-head"></div>
+                  <div class="editor-scroll" id="cc-editor-scroll"></div>
+                </div>
+                <footer>
+                  <div>
+                    <span class="avatar ks" aria-hidden="true">KS</span>
+                    <button type="button" data-menu="account">khairulshafiq</button>
+                    <span class="separator"></span>
+                    KayShafiq
+                    <button type="button" class="push" data-menu="account">⌄</button>
+                  </div>
+                  <div id="cc-footer-branch">▱ M365 Automation <span class="muted">/ main</span> <span class="green">+6</span><span class="coral">−4</span><span class="faint"> ♧</span><span class="push">◉ <span class="indigo">♧</span> Trace　AⅠ ANA　▱ <button type="button" title="Reply" data-action="reply">➤</button></span></div>
+                  <div></div>
+                </footer>
+                <div class="following hidden" id="cc-following"></div>
+                <div class="popover hidden" id="cc-popover"></div>
+              </div>
+            </section>
+            <noscript>
+              <p>This workspace needs JavaScript for project switching, comments, and code tabs.</p>
+            </noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="writing" aria-labelledby="writing-heading">
+      <div class="wrap section-grid">
+        <div class="section-head">
+          <p class="sec-index">05</p>
           <h2 id="writing-heading">Writing</h2>
         </div>
         <div class="section-body">
@@ -369,7 +453,7 @@
     <section class="section reveal" id="talk" aria-labelledby="talk-heading">
       <div class="wrap section-grid">
         <div class="section-head">
-          <p class="sec-index">05</p>
+          <p class="sec-index">06</p>
           <h2 id="talk-heading">Let's talk</h2>
         </div>
         <div class="section-body">
@@ -384,7 +468,7 @@
     <section class="section reveal" id="contact" aria-labelledby="contact-heading">
       <div class="wrap section-grid">
         <div class="section-head">
-          <p class="sec-index">06</p>
+          <p class="sec-index">07</p>
           <h2 id="contact-heading">Contact</h2>
         </div>
         <div class="section-body">
@@ -441,5 +525,6 @@
   </footer>
   <div class="end-bar" aria-hidden="true"></div>
   <script src="main.js" defer></script>
+  <script src="collaborative-coding.js" defer></script>
 </body>
 </html>
